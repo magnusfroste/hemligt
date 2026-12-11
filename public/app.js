@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = 1, UPPDATERAD = '2026-12-11';      // keep in step with the two meta tags in index.html
+  var VERSION = 2, UPPDATERAD = '2026-12-11';      // keep in step with the two meta tags in index.html
   var ADRESS = 'https://hemligt.skolappar.org';
   var C = window.Chiffer, OV = window.OVNINGAR;
   var NAMN = { b: 'Baklänges', c: 'Kodhjulet', l: 'Lösenord' };

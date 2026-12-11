@@ -47,6 +47,7 @@ p { margin: 0; }
 .vuxen { background: var(--kort); border-radius: 16px; padding: 4px 14px; font-size: 16px; }
 .vuxen summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
 .vuxen p { margin: 0 0 10px; }
+.vuxen a { color: var(--acc); font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
 
 textarea, input[type="text"] { width: 100%; border: 2px solid var(--linje); border-radius: 16px; background: var(--kort); padding: 12px 14px;
   font-size: 22px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }

@@ -78,7 +78,7 @@ const lankI = p => p.evaluate(() => window.__hemligt().U.lank);
     await skarm(p, namn + ' start', true);
     ok(await p.locator('.vuxen').evaluate(e => !e.open), namn + ': vuxenrutan ska vara hopfälld');
     ok(await p.locator('#fatt').isHidden(), namn + ': inget meddelande utan länk');
-    ok(/Version 1 · uppdaterad 2026-12-11/.test(await p.locator('.fot.version').textContent()), namn + ': versionen syns');
+    ok(/Version 2 · uppdaterad 2026-12-11/.test(await p.locator('.fot.version').textContent()), namn + ': versionen syns');
     await p.screenshot({ path: path.join(SHOTS, namn + '-start.png') });
 
     // write a message in each of the three codes, open the link in a new page, crack it
