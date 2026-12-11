@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hemliga meddelanden</title>
+<meta name="description" content="Skriv ett meddelande, gör om det till kod och skicka det som en länk. Mottagaren får knäcka koden – baklänges, med kodhjulet eller med ett lösenord. Gratis, utan inloggning.">
+<link rel="canonical" href="https://hemligt.skolappar.org/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Du har fått ett hemligt meddelande">
+<meta property="og:description" content="Kan du knäcka koden? Öppna länken och prova – och skicka ett eget hemligt meddelande tillbaka.">
+<meta property="og:url" content="https://hemligt.skolappar.org/">
+<meta property="og:image" content="https://hemligt.skolappar.org/og.png">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-11">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+
+<section id="start" class="skarm">
+  <header class="topp"><span class="fyll"></span><button class="rund ljudknapp" aria-pressed="true">🔔</button></header>
+  <div class="in">
+    <h1>Hemliga meddelanden</h1>
+    <p class="ingress">Skriv ett meddelande, gör om det till kod och skicka det. Kan din kompis knäcka koden?</p>
+    <div class="fatt" id="fatt" hidden>
+      <p><span aria-hidden="true">📩</span> Du har fått ett hemligt meddelande!</p>
+      <button class="stor" id="oppna">Knäck koden</button>
+    </div>
+    <button class="stor" id="skriv-knapp">Skriv ett hemligt meddelande</button>
+    <button class="andra" id="ova-knapp">Öva på att knäcka koder <span id="basta"></span></button>
+    <p class="for">Åk 3–6, matematik och teknik. Ett meddelande tar ett par minuter.</p>
+    <details class="vuxen">
+      <summary>För dig som är vuxen</summary>
+      <p><strong>Lgr22:</strong> MA.4-6.2.4 ”Mönster i talföljder och geometriska mönster samt hur de konstrueras, beskrivs och uttrycks.” MA.4-6.6.1 ”Strategier för att lösa matematiska problem i elevnära situationer.” TK.4-6.1.2 ”Möjligheter, risker och säkerhet vid teknikanvändning i vardagen, till exempel vid användning av elektricitet och vid överföring av information i digitala miljöer.”</p>
+      <p><strong>Vad appen tränar:</strong> tre sätt att göra text till kod, från lätt till svårt. Baklänges: texten skrivs från slutet. Kodhjulet (Caesarchiffer): varje bokstav flyttas lika många steg i alfabetet – ett mönster att upptäcka och pröva sig fram till. Lösenord (Vigenèrechiffer): bokstäverna i ett hemligt ord bestämmer stegen, så att bara den som kan ordet läser texten. I Öva knäcker barnet fem koder som blir svårare.</p>
+      <p><strong>Hur den fungerar:</strong> barnet skriver högst 100 tecken – bara bokstäver, mellanslag och . , ! ? – så varken telefonnummer eller länkar går att skicka. Meddelandet ligger i själva länken (efter tecknet #) och skickas aldrig till Skolappar eller någon annan server; inget sparas. Länken delas med enhetens egen delning, till den barnet eller du väljer. Den som öppnar länken ser text som avsändaren har skrivit, inte Skolappar. Koderna är för lek: vem som helst med länken kan knäcka dem, och appen säger till barnet att aldrig skicka riktiga hemligheter. Allt fungerar med ljudet avstängt, ledtrådar finns alltid och inget kan misslyckas.</p>
+      <p><strong>Källor:</strong> att Julius Caesar flyttade bokstäverna tre steg berättar Suetonius i <cite lang="la">De vita Caesarum</cite>. Lösenordschiffret är uppkallat efter Blaise de Vigenère (1500-talet).</p>
+      <p>Inga konton, ingen reklam, inga uppgifter om barn.</p>
+      <p class="version"></p>
+    </details>
+    <p class="fot version"></p>
+  </div>
+</section>
+
+<section id="skriv" class="skarm" hidden>
+  <header class="topp"><button class="hem" data-hem aria-label="Tillbaka till start">← <span class="ord">Hem</span></button><span class="titel">Steg 1 av 3</span><span class="fyll"></span><button class="rund ljudknapp" aria-pressed="true">🔔</button></header>
+  <div class="in">
+    <h2><label for="text">Skriv ditt meddelande</label></h2>
+    <textarea id="text" rows="4" maxlength="100" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MÖT MIG VID STORA EKEN"></textarea>
+    <p class="liten-rad"><span id="raknare">0 av 100</span> · Bara bokstäver, mellanslag och . , ! ?</p>
+    <p class="varning">Skriv aldrig riktiga hemligheter, som lösenord eller var du bor. Koderna är för lek och går att knäcka.</p>
+    <button class="stor" id="till-val" disabled>Nästa</button>
+  </div>
+</section>
+
+<section id="valj" class="skarm" hidden>
+  <header class="topp"><button class="hem" id="bak-skriv" aria-label="Tillbaka till texten">← <span class="ord">Tillbaka</span></button><span class="titel">Steg 2 av 3</span><span class="fyll"></span><button class="rund ljudknapp" aria-pressed="true">🔔</button></header>
+  <div class="in">
+    <h2>Välj en kod</h2>
+    <div class="koder">
+      <button class="kodkort" data-typ="b"><span class="namn">Baklänges <em>lätt</em></span><span class="vad">Texten skrivs från slutet.</span><span class="prov" id="prov-b"></span></button>
+      <button class="kodkort" data-typ="c"><span class="namn">Kodhjulet <em>lagom</em></span><span class="vad">Varje bokstav flyttas några steg i alfabetet.</span><span class="prov" id="prov-c"></span></button>
+      <button class="kodkort" data-typ="l"><span class="namn">Lösenord <em>svårt</em></span><span class="vad">Bara den som kan lösenordet kan läsa.</span><span class="prov" id="prov-l"></span></button>
+    </div>
+  </div>
+</section>
+
+<section id="stall" class="skarm" hidden>
+  <header class="topp"><button class="hem" id="bak-valj" aria-label="Tillbaka till koderna">← <span class="ord">Tillbaka</span></button><span class="titel">Steg 3 av 3</span><span class="fyll"></span><button class="rund ljudknapp" aria-pressed="true">🔔</button></header>
+  <div class="in smal">
+    <p class="vad-rad" id="stall-vad"></p>
+    <p class="kodtext" id="stall-text"></p>
+    <div id="stall-hjul"></div>
+    <div id="stall-ord" class="ordrad" hidden>
+      <label for="ord">Lösenord (3–10 bokstäver)</label>
+      <input id="ord" type="text" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    </div>
+    <button class="stor" id="gor" disabled>Gör en hemlig länk</button>
+  </div>
+</section>
+
+<section id="dela" class="skarm" hidden>
+  <header class="topp"><button class="hem" data-hem aria-label="Tillbaka till start">← <span class="ord">Hem</span></button><span class="fyll"></span><button class="rund ljudknapp" aria-pressed="true">🔔</button></header>
+  <div class="in smal">
+    <h2>Din hemliga länk är klar!</h2>
+    <p class="kodtext" id="dela-kod"></p>
+    <p class="vad-rad" id="dela-vad"></p>
+    <button class="stor" id="skicka">Skicka länken</button>
+    <div class="tva">
+      <button class="andra" id="kopiera">Kopiera länken</button>
+      <button class="andra" id="prova">Prova själv</button>
+    </div>
+    <p class="rad" id="dela-rad" aria-live="polite"></p>
+    <input id="lank" class="lank" type="text" readonly hidden aria-label="Länken">
+    <button class="andra" id="nytt">Skriv ett nytt</button>
+  </div>
+</section>
+
+<section id="knack" class="skarm" hidden>
+  <header class="topp"><button class="hem" data-hem aria-label="Tillbaka till start">← <span class="ord">Hem</span></button><span class="titel" id="knack-titel"></span><span class="fyll"></span><span class="steg" id="steg"></span><button class="rund ljudknapp" aria-pressed="true">🔔</button></header>
+  <div class="in smal">
+    <p class="vad-rad" id="knack-vad"></p>
+    <p class="kodtext" id="knack-text" aria-live="polite"></p>
+    <p class="fran" id="fran" hidden>Texten är skriven av den som skickade länken.</p>
+    <div id="verktyg-b"><button class="stor" id="vand">Vänd på texten</button></div>
+    <div id="knack-hjul"></div>
+    <div id="verktyg-l" class="ordrad">
+      <label for="losen">Lösenord</label>
+      <input id="losen" type="text" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    </div>
+    <p class="rad" id="knack-rad" aria-live="polite"></p>
+    <div class="tva">
+      <button class="andra" id="ledtrad"><span aria-hidden="true">💡</span> <span id="ledtrad-text">Ledtråd</span></button>
+      <button class="stor" id="nasta" hidden>Nästa</button>
+    </div>
+  </div>
+</section>
+
+<section id="slut" class="skarm" hidden>
+  <header class="topp"><span class="fyll"></span><button class="rund ljudknapp" aria-pressed="true">🔔</button></header>
+  <div class="in smal mitt">
+    <img src="kotten-jublar.svg" alt="" width="120" height="120">
+    <h2>Fem koder knäckta!</h2>
+    <p class="stjarnor" id="stjarnor"></p>
+    <p id="slut-rad"></p>
+    <p class="kan">Det här kan du nu: läsa baklänges, vrida fram ett Caesarchiffer och öppna en kod med lösenord.</p>
+    <button class="stor" id="igen">Öva igen</button>
+    <div class="tva">
+      <button class="andra" id="slut-skriv">Skriv ett meddelande</button>
+      <button class="andra" data-hem>Hem</button>
+    </div>
+  </div>
+</section>
+
+<script src="chiffer.js"></script>
+<script src="ovningar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
